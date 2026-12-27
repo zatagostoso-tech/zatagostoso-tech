@@ -17,15 +17,20 @@
 
 ## jarvis
 
-assistente local por voz, rodando no CachyOS. escuta, vê a tela e executa ações tipadas — o controle do PC não passa por uma caixa-preta remota.
+assistente local por voz, rodando no Gentoo (Wayland / niri). escuta, vê a tela e executa ações tipadas — o controle do PC não passa por uma caixa-preta remota. interface V3: núcleo buraco negro 3D, menu orbital e extensões MCP.
 
 <div align="center">
-  <img src="assets/jarvis-hud.png" width="49%" alt="HUD do Jarvis com a esfera reativa ao áudio">
-  <img src="assets/jarvis-login.png" width="49%" alt="Tela de entrada do Jarvis">
+  <img src="assets/jarvis-v3/01-abertura.webp" width="49%" alt="Abertura do Jarvis V3 com o núcleo buraco negro">
+  <img src="assets/jarvis-v3/02-conversa.webp" width="49%" alt="Tela de conversa e campo de entrada">
 </div>
 <div align="center">
-  <img src="assets/jarvis-painel.png" width="49%" alt="Painel de conversa e controle do PC">
-  <img src="assets/jarvis-grafo.png" width="49%" alt="Grafo de memória do Jarvis">
+  <img src="assets/jarvis-v3/03-menu.webp" width="49%" alt="Menu orbital com os seis destinos principais">
+  <img src="assets/jarvis-v3/04-conexoes.webp" width="49%" alt="Órbita de conexões ativas">
+</div>
+<div align="center">
+  <img src="assets/jarvis-v3/05-extensoes.webp" width="32%" alt="Catálogo de outras extensões MCP">
+  <img src="assets/jarvis-v3/06-ajustes.webp" width="32%" alt="Ajustes de tela, voz, APIs e MCP">
+  <img src="assets/jarvis-v3/07-estudio.webp" width="32%" alt="Estúdio do núcleo 3D">
 </div>
 
 | camada | papel |
@@ -36,7 +41,8 @@ assistente local por voz, rodando no CachyOS. escuta, vê a tela e executa açõ
 | `acoes.py` · `tela.py` · `maos.py` | abrir app ou site, ler RAM e disco, capturar a tela, mover mouse e teclado |
 | `memoria.py` · `grafo.py` | fatos viram grafo: projetos, preferências, rotinas, lições |
 | `briefing/` | "bom dia" ou duas palmas: panorama, clima, e-mails, WhatsApp, g1 e saúde em paralelo |
-| `app-desktop/` | Electron em Wayland/niri, launcher nativo e serviços de usuário do systemd |
+| `outras_extensoes.py` · `outras-mcp/motor.mjs` | catálogo de 175 extensões MCP, com conexão remota, stdio e login pelo navegador |
+| `buraco.js` · `app-desktop/` | núcleo buraco negro 3D em WebGL, Electron em Wayland/niri, launcher nativo e serviços de usuário do systemd |
 
 **fluxo:** microfone → PCM → Gemini Live → ferramenta tipada validada pelo servidor → resultado no SSE → HUD e memória.
 
